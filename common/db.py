@@ -1,7 +1,7 @@
 import os
 
 import psycopg
-from pgvector.psycopg import register_vector
+from pgvector.psycopg import Vector, register_vector
 
 
 def get_connection():
@@ -35,7 +35,7 @@ def insert_chunks(conn, document_id: int, chunks: list[str], embeddings: list[li
             cur.execute(
                 "INSERT INTO chunks (document_id, chunk_index, content, embedding) "
                 "VALUES (%s, %s, %s, %s)",
-                (document_id, i, content, embedding),
+                (document_id, i, content, Vector(embedding)),
             )
     conn.commit()
 
@@ -51,7 +51,7 @@ def search_similar(conn, query_embedding: list[float], k: int = 5) -> list[dict]
             ORDER BY distance ASC
             LIMIT %s
             """,
-            (query_embedding, k),
+            (Vector(query_embedding), k),
         )
         rows = cur.fetchall()
     return [
