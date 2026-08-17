@@ -19,9 +19,11 @@ CREATE TABLE IF NOT EXISTS chunks (
     created_at TIMESTAMPTZ DEFAULT NOW()
 );
 
--- IVFFlat needs rows present to build well; fine to create empty, Postgres
--- will just do a sequential scan until there's enough data to benefit from it.
-CREATE INDEX IF NOT EXISTS idx_chunks_embedding ON chunks
-    USING ivfflat (embedding vector_cosine_ops) WITH (lists = 100);
-
+-- ponytail: no approximate (ivfflat/hnsw) index. IVFFlat partitions rows
+-- into `lists` clusters and only probes one by default — with a small
+-- corpus (dozens to low hundreds of chunks) that means most clusters are
+-- empty and queries can miss real matches entirely, not just rank them
+-- lower. A sequential scan is both exact and fast at this scale. Add an
+-- ivfflat or hnsw index once the corpus is large enough that a full scan
+-- is actually the bottleneck — pgvector's own docs recommend the same.
 CREATE INDEX IF NOT EXISTS idx_chunks_document_id ON chunks(document_id);

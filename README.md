@@ -77,6 +77,15 @@ This is a hit-rate check, not a full Recall@K/Precision@K/MRR suite —
 deliberately small, just enough to prove retrieval works and to catch
 regressions, not a research benchmark.
 
+**A real bug this eval caught during development:** the schema originally
+created an IVFFlat approximate index (`lists = 100`) on the `chunks` table.
+IVFFlat partitions rows into clusters and only probes one by default — with
+a corpus this small, most of those 100 clusters were empty, so queries
+would intermittently return zero results by probing an empty cluster
+instead of ranking real matches lower. Hit rate dropped to 21%. Removed the
+approximate index; a sequential scan is both exact and fast at this scale.
+See the comment in `schema.sql` for when it'd be worth adding back.
+
 ## Scope — what this deliberately skips
 
 Built as a scoped exercise, not a platform. On purpose, this does **not**
