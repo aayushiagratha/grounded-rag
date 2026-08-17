@@ -1,0 +1,16 @@
+[
+  {"question": "What rating does a sponsor need to be able to issue new Certificates of Sponsorship?", "expected_source": "sponsor-register.md"},
+  {"question": "Why might a job board's company name not match the sponsor register?", "expected_source": "sponsor-register.md"},
+  {"question": "What happens if a job description says no visa sponsorship is available?", "expected_source": "sponsor-register.md"},
+  {"question": "What are the two salary floors for the Skilled Worker visa?", "expected_source": "salary-floors.md"},
+  {"question": "Can a licensed A-rated employer sponsor someone below the salary floor?", "expected_source": "salary-floors.md"},
+  {"question": "Is the Scale-up visa route self-sponsored or employer-sponsored?", "expected_source": "scaleup-route.md"},
+  {"question": "Does the Scale-up route lead to settlement?", "expected_source": "scaleup-route.md"},
+  {"question": "What happens after six months on the Scale-up route?", "expected_source": "scaleup-route.md"},
+  {"question": "How many pipelines does PositionPilot span in total?", "expected_source": "positionpilot-architecture.md"},
+  {"question": "What grounds the SEO agent's output in PositionPilot?", "expected_source": "positionpilot-architecture.md"},
+  {"question": "How many dimensions does the Marketing Skills Standard rubric use?", "expected_source": "mss-methodology.md"},
+  {"question": "How is the overall MSS score calculated from the six dimensions?", "expected_source": "mss-methodology.md"},
+  {"question": "Why doesn't the rewrite agent wait for the audit agent in Brand Voice Guardian?", "expected_source": "brand-voice-guardian.md"},
+  {"question": "How are Brand Voice Guardian's audit and rewrite results linked together in storage?", "expected_source": "brand-voice-guardian.md"}
+]

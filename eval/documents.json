@@ -1,0 +1,32 @@
+[
+  {
+    "source": "sponsor-register.md",
+    "title": "UK Skilled Worker Sponsor Register",
+    "text": "The UK Skilled Worker sponsor register lists every employer licensed to sponsor a Skilled Worker visa. Being on the register is necessary but not sufficient: the employer must also hold an A rating, not a B rating, since a B-rated sponsor cannot issue new Certificates of Sponsorship. The register lists legal entities, not brand names, so a job board's company name may not match the register exactly. A negative phrase in a job description, such as 'no visa sponsorship available', overrides anything the register says."
+  },
+  {
+    "source": "salary-floors.md",
+    "title": "Skilled Worker Salary Floors",
+    "text": "The Skilled Worker visa has two salary floors. The new-entrant floor applies to candidates switching from a Graduate visa or early in their career. The general floor is higher and applies otherwise. A licensed, A-rated employer offering a salary below the applicable floor still cannot sponsor the role. Floors change periodically and should always be checked against the current gov.uk guidance rather than assumed."
+  },
+  {
+    "source": "scaleup-route.md",
+    "title": "UK Scale-up Worker Visa",
+    "text": "The Scale-up route is a separate sponsorship route from Skilled Worker. It is self-sponsored: the worker joins an endorsed fast-growing company's scheme. There is no new-entrant salary discount, only a single floor. After six months in the role, the worker can move to any UK employer without further sponsorship. Unlike Skilled Worker, the Scale-up route does not itself lead to settlement."
+  },
+  {
+    "source": "positionpilot-architecture.md",
+    "title": "PositionPilot Architecture",
+    "text": "PositionPilot is a multi-agent GTM strategy engine. It runs a two-stage pipeline: Stage 1 drafts positioning and ICP in parallel, with a human review gate before Stage 2 runs. Stage 2 generates messaging, GTM plan, and SEO strategy, with the SEO agent grounded in live search data from Serper. All agents run through OpenRouter using the DeepSeek model. The full system spans 15 agents across four pipelines: PositionPilot itself, Competitive Narrative Mapper, CustomerResearch, and Brand Voice Guardian, though only the 5 PositionPilot agents currently have a frontend calling them."
+  },
+  {
+    "source": "mss-methodology.md",
+    "title": "Marketing Skills Standard Methodology",
+    "text": "The Marketing Skills Standard evaluates AI marketing skills against a fixed, versioned rubric with six weighted dimensions: Accuracy, Evidence Use, Relevance and Task Completion, Originality and Strategic Thinking, Communication Quality, and Production Readiness. Every deduction requires quoted evidence from the actual output. The overall score is the weighted average of the six dimension scores, and that arithmetic is checked automatically rather than trusted."
+  },
+  {
+    "source": "brand-voice-guardian.md",
+    "title": "Brand Voice Guardian Pipeline",
+    "text": "Brand Voice Guardian runs two agents in parallel against the same input: an audit agent that scores compliance against brand guidelines and lists violations by severity, and a rewrite agent that produces an on-brand revision. The rewrite does not wait for the audit, so a slow audit never blocks the rewrite. Both results are persisted to Postgres under a shared generation_run_id."
+  }
+]
